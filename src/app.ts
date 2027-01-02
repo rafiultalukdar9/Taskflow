@@ -1,9 +1,9 @@
 import cookieParser from "cookie-parser"
 import cors from "cors"
+import { eq } from "drizzle-orm"
 import express, { type Request, type Response } from "express"
 import { db } from "./db/index"
 import { usersTable } from "./db/schema/users"
-import { eq } from "drizzle-orm";
 
 export const app = express()
 
@@ -34,7 +34,6 @@ app.get("/api/users", async (_req: Request, res: Response) => {
 	})
 })
 
-
 app.post("/api/users", async (req: Request, res: Response) => {
 	const [user] = await db.insert(usersTable).values(req.body).returning()
 
@@ -44,7 +43,6 @@ app.post("/api/users", async (req: Request, res: Response) => {
 		data: user,
 	})
 })
-
 
 app.get("/api/users/:id", async (req: Request, res: Response) => {
 	const id = Number(req.params.id)
